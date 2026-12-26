@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>cli-which — Virtual PATH Executable Resolver | @jmjlabs</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <div class="eyebrow">@jmjlabs // CLI Utilities (Rust + WebAssembly Sandbox)</div>
+      <h1>cli-which</h1>
+      <p class="subtitle">Simulates <code>PATH</code> traversal and Unix execute-bit checks (<code>mode &amp; 0o111 != 0</code>) across a virtual filesystem registry.</p>
+    </div>
+    <div id="wasmStatus" class="runtime-badge">Booting Rust WASM Runtime...</div>
+  </header>
+
+  <main class="grid-layout">
+    <section class="panel">
+      <div class="panel-title"><span>Lookup Query</span><span>Virtual PATH</span></div>
+      <div class="preset-bar">
+        <button type="button" data-cmd="python3">python3 (shadowed)</button>
+        <button type="button" data-cmd="sh">sh</button>
+        <button type="button" data-cmd="readme.txt">readme.txt (0644)</button>
+        <button type="button" data-cmd="/usr/bin/git">/usr/bin/git</button>
+      </div>
+      <div class="field-group">
+        <label for="cmdInput">Command Name or Path</label>
+        <input id="cmdInput" type="text" value="python3" />
+      </div>
+      <div class="field-group">
+        <label for="pathInput">Virtual PATH</label>
+        <input id="pathInput" type="text" value="/usr/local/bin:/usr/bin:/bin" />
+      </div>
+      <div class="field-group">
+        <label class="flag-chip"><input type="checkbox" id="flagA" checked /> -a show all matches</label>
+      </div>
+      <button id="runBtn" type="button" class="btn-primary">Resolve Command</button>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title"><span>Resolution &amp; Probe Trace</span><span id="foundBadge">—</span></div>
+      <div id="terminalOut" class="terminal-box">Waiting for Rust WASM runtime...</div>
+      <div class="metrics-grid">
+        <div class="metric-card"><div class="metric-label">Candidates Probed</div><div id="mChecked" class="metric-val">0</div></div>
+        <div class="metric-card"><div class="metric-label">Matches Found</div><div id="mCount" class="metric-val">0</div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Jinto Josan — Independent Solution Architect &amp; Systems Engineer</span>
+    <span><a href="https://github.com/jmjlabs/cli-which">github.com/jmjlabs/cli-which</a> &middot; <a href="https://jinto-josan.github.io">jinto-josan.github.io</a></span>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -2,6 +2,9 @@ use std::env;
 use std::fs;
 use std::path::{Path, PathBuf};
 
+#[cfg(feature = "wasm")]
+pub mod wasm;
+
 /// Checks whether a filesystem path is a regular executable file.
 pub fn is_executable(path: &Path) -> bool {
     let Ok(meta) = fs::metadata(path) else {
