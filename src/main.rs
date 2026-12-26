@@ -5,7 +5,11 @@ use clap::Parser;
 use cli_which::resolve_in_path;
 
 #[derive(Parser, Debug)]
-#[command(name = "cli-which", version, about = "Locate executable commands in PATH")]
+#[command(
+    name = "cli-which",
+    version,
+    about = "Locate executable commands in PATH"
+)]
 struct Cli {
     /// Print all matching pathnames for each argument
     #[arg(short = 'a', long = "all")]
@@ -36,5 +40,9 @@ fn main() -> ExitCode {
         }
     }
 
-    if all_found { ExitCode::SUCCESS } else { ExitCode::FAILURE }
+    if all_found {
+        ExitCode::SUCCESS
+    } else {
+        ExitCode::FAILURE
+    }
 }

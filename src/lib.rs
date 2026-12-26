@@ -33,7 +33,11 @@ pub fn resolve_in_path(command: &str, path_env: &str, find_all: bool) -> Vec<Pat
     // If command contains a path separator, test it directly instead of searching PATH.
     if command.contains(std::path::MAIN_SEPARATOR) || command.contains('/') {
         let p = PathBuf::from(command);
-        return if is_executable(&p) { vec![p] } else { Vec::new() };
+        return if is_executable(&p) {
+            vec![p]
+        } else {
+            Vec::new()
+        };
     }
 
     let mut matches = Vec::new();
