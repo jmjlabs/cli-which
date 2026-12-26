@@ -92,7 +92,7 @@ pub fn run_which(command: &str, path_env: &str, find_all: bool) -> String {
 
     let found = !matches.is_empty();
     format!(
-        "{\"found\":{},\"checked\":{},\"count\":{},\"report\":\"{}\"}",
+        "{{\"found\":{},\"checked\":{},\"count\":{},\"report\":\"{}\"}}",
         found,
         checked.len(),
         matches.len(),
